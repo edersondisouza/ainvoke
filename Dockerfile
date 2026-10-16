@@ -59,6 +59,11 @@ RUN echo "alias copilot=\"copilot --allow-all-tools --deny-tool='shell(git push)
 # unless onboarding is marked complete in ~/.claude.json.
 RUN python -c "import json, os; p = os.path.expanduser('~/.claude.json'); d = json.load(open(p)) if os.path.exists(p) else {}; d['hasCompletedOnboarding'] = True; json.dump(d, open(p, 'w'))"
 
+# Instructions for both
+RUN echo "For Zephyr RTOS work, there's a python virtual environment set up at /venv. Use it to build Zephyr apps." >> ~/.claude/CLAUDE.md
+RUN mkdir -p ~/.copilot && \
+    cp ~/.claude/CLAUDE.md ~/.copilot/copilot-instructions.md
+
 ENV PATH=${PATH}:/home/${USER}/.local/bin
 ENV CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
 ENV COPILOT_GITHUB_TOKEN=${COPILOT_GITHUB_TOKEN}
