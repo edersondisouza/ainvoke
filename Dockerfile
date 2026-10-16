@@ -52,6 +52,9 @@ RUN curl -fsSL https://gh.io/copilot-install | bash
 RUN git config --global user.name "${GIT_NAME}" && \
     git config --global user.email "${GIT_EMAIL}"
 
+# Almost all powers to copilot, but no git push
+RUN echo "alias copilot=\"copilot --allow-all-tools --deny-tool='shell(git push)' --allow-all-paths\"" >> ~/.bashrc
+
 # Work around a Claude Code bug where CLAUDE_CODE_OAUTH_TOKEN is ignored
 # unless onboarding is marked complete in ~/.claude.json.
 RUN python -c "import json, os; p = os.path.expanduser('~/.claude.json'); d = json.load(open(p)) if os.path.exists(p) else {}; d['hasCompletedOnboarding'] = True; json.dump(d, open(p, 'w'))"
