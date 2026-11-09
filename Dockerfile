@@ -61,7 +61,8 @@ RUN echo "alias copilot=\"copilot --allow-all-tools --deny-tool='shell(git push)
 RUN python -c "import json, os; p = os.path.expanduser('~/.claude.json'); d = json.load(open(p)) if os.path.exists(p) else {}; d['hasCompletedOnboarding'] = True; json.dump(d, open(p, 'w'))"
 
 # Instructions for both
-RUN echo "For Zephyr RTOS work, there's a python virtual environment set up at /venv. Use it to build Zephyr apps." >> ~/.claude/CLAUDE.md
+RUN echo "For Zephyr RTOS work, there's a python virtual environment set up at /venv. Use it to build Zephyr apps. " \
+	 "For reviews, use 'git fetch' to get PR to review, and if Zephyr OS related, use the /venv environment to run west or twister" >> ~/.claude/CLAUDE.md
 RUN mkdir -p ~/.copilot && \
     cp ~/.claude/CLAUDE.md ~/.copilot/copilot-instructions.md
 
