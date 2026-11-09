@@ -44,6 +44,7 @@ RUN mkdir ~/yay && \
     makepkg --noconfirm -si && \
     popd
 
+RUN yay --noconfirm -S renode-bin
 RUN yay --noconfirm -S zig0.15-bin
 
 RUN curl -fsSL https://claude.ai/install.sh | bash
