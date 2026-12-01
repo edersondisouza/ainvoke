@@ -66,6 +66,10 @@ RUN echo "For Zephyr RTOS work, there's a python virtual environment set up at /
 RUN mkdir -p ~/.copilot && \
     cp ~/.claude/CLAUDE.md ~/.copilot/copilot-instructions.md
 
+# Internal Certificates.
+COPY --from=certs_dir *.crt /etc/ca-certificates/trust-source/anchors/
+RUN sudo update-ca-trust
+
 ENV PATH=${PATH}:/home/${USER}/.local/bin
 ENV CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
 ENV COPILOT_GITHUB_TOKEN=${COPILOT_GITHUB_TOKEN}

@@ -7,3 +7,4 @@ CLAUDE_CODE_OAUTH_TOKEN=<claude-code-token>
 COPILOT_GITHUB_TOKEN=<github-copilot-token>
 GIT_NAME=<git-name>
 GIT_EMAIL=<git-email>
+CERTS_DIR=<dir-with-.crt-files>

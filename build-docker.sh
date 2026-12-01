@@ -27,4 +27,5 @@ docker build --network=host --build-arg USER=$USER --build-arg USER_ID=$USER_ID 
    --build-arg COPILOT_GITHUB_TOKEN=$COPILOT_GITHUB_TOKEN \
    --build-arg GIT_EMAIL=$GIT_EMAIL \
    --build-arg GIT_NAME="$GIT_NAME" \
+   --build-context certs_dir="$CERTS_DIR" \
    -t ainvoke --target ainvoke .
